@@ -8,19 +8,19 @@ namespace API
 {
     public static class Database
     {
-private static string GetRDSConnectionString()
-{
-    string dbname = Environment.GetEnvironmentVariable("RDS_DB_NAME")!;
+        private static string GetRDSConnectionString()
+        {
+            string dbname = Environment.GetEnvironmentVariable("RDS_DB_NAME")!;
 
-    if (string.IsNullOrEmpty(dbname)) return "";
+            if (string.IsNullOrEmpty(dbname)) return "";
 
-    string username = Environment.GetEnvironmentVariable("RDS_USERNAME")!;
-    string password = Environment.GetEnvironmentVariable("RDS_PASSWORD")!;
-    string hostname = Environment.GetEnvironmentVariable("RDS_HOSTNAME")!;
-    string port = Environment.GetEnvironmentVariable("RDS_PORT")!;
+            string username = Environment.GetEnvironmentVariable("RDS_USERNAME")!;
+            string password = Environment.GetEnvironmentVariable("RDS_PASSWORD")!;
+            string hostname = Environment.GetEnvironmentVariable("RDS_HOSTNAME")!;
+            string port = Environment.GetEnvironmentVariable("RDS_PORT")!;
 
-    return $"Server={hostname};Port={port};Database={dbname};Username={username};Password={password};";
-}
+            return $"Server={hostname};Port={port};Database={dbname};Username={username};Password={password};";
+        }
 
         internal static void AddNewLocation(ref Location l)
         {
