@@ -1,0 +1,60 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Transform": "AWS::Serverless-2016-10-31",
+  "Description": "An AWS Serverless Application that uses the ASP.NET Core framework running in Amazon Lambda.",
+  "Parameters": {},
+  "Conditions": {},
+  "Resources": {
+    "AspNetCoreFunction": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "Handler": "API::API.LambdaEntryPoint::FunctionHandlerAsync",
+        "Runtime": "dotnet6",
+        "CodeUri": "",
+        "MemorySize": 256,
+        "Timeout": 30,
+        "Role": null,
+        "Policies": [
+          "AWSLambda_FullAccess"
+        ],
+        "Events": {
+          "ProxyResource": {
+            "Type": "Api",
+            "Properties": {
+              "Path": "/{proxy+}",
+              "Method": "ANY"
+            }
+          },
+          "RootResource": {
+            "Type": "Api",
+            "Properties": {
+              "Path": "/",
+              "Method": "ANY"
+            }
+          }
+        },
+        "VpcConfig":{
+         "SecurityGroupIds" : ["sg-0e15bd18364844dba"],
+         "SubnetIds": ["subnet-c3681bb9", "subnet-61facd08", "subnet-4cc64700"]
+        },
+        "Environment":{
+         "Variables" : {
+           "RDS_USERNAME": "postgres",
+           "RDS_PASSWORD": "xDKRoMJNbfD278Sojvzq",
+           "RDS_HOSTNAME": "potdhelper-2.cpz35qe8lc2e.eu-west-2.rds.amazonaws.com",
+           "RDS_PORT": "5432",
+           "RDS_DB_NAME": "potdhelper"
+         }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "ApiURL": {
+      "Description": "API endpoint URL for Prod environment",
+      "Value": {
+        "Fn::Sub": "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
+      }
+    }
+  }
+}
